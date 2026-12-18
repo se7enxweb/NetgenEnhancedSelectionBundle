@@ -48,6 +48,11 @@
         "fix": "@php vendor/bin/php-cs-fixer fix"
     },
     "replace": {
-        "netgen/enhanced-selection-bundle": "*"
+        "netgen/enhanced-selection-bundle": "self.version"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-ibexa6": "7.0.x-dev"
+        }
     }
 }
