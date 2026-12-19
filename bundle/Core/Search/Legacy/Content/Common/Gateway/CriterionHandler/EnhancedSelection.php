@@ -39,7 +39,7 @@ final class EnhancedSelection extends FieldBase
                 't1',
                 'sckenhancedselection',
                 't2',
-                $queryBuilder->expr()->and(
+                (string) $queryBuilder->expr()->and(
                     $queryBuilder->expr()->eq('t2.contentobject_attribute_version', 't1.version'),
                     $queryBuilder->expr()->eq('t2.contentobject_attribute_id', 't1.id')
                 )
