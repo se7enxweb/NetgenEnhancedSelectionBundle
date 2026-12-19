@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Netgen\Bundle\EnhancedSelectionBundle\Core\Search\Legacy\Content\Common\Gateway\CriterionHandler;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\CriterionInterface;
@@ -38,21 +39,21 @@ final class EnhancedSelection extends FieldBase
                 't1',
                 'sckenhancedselection',
                 't2',
-                $queryBuilder->expr()->andX(
+                $queryBuilder->expr()->and(
                     $queryBuilder->expr()->eq('t2.contentobject_attribute_version', 't1.version'),
                     $queryBuilder->expr()->eq('t2.contentobject_attribute_id', 't1.id')
                 )
             )
             ->where(
-                $queryBuilder->expr()->andX(
+                $queryBuilder->expr()->and(
                     $queryBuilder->expr()->eq('t1.version', 'c.current_version'),
                     $subSelect->expr()->in(
                         't1.content_type_field_definition_id',
-                        $queryBuilder->createNamedParameter($fieldDefinitionIds, Connection::PARAM_INT_ARRAY)
+                        $queryBuilder->createNamedParameter($fieldDefinitionIds, ArrayParameterType::INTEGER)
                     ),
                     $subSelect->expr()->in(
                         't2.identifier',
-                        $queryBuilder->createNamedParameter($criterion->value, Connection::PARAM_STR_ARRAY)
+                        $queryBuilder->createNamedParameter($criterion->value, ArrayParameterType::STRING)
                     )
                 )
             );
