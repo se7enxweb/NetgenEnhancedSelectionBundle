@@ -1,16 +1,16 @@
 services:
     netgen.enhanced_selection.ibexa.admin.component.javascripts:
-         parent: Ibexa\AdminUi\Component\TwigComponent
+         class: Ibexa\TwigComponents\Component\TemplateComponent
          arguments:
              - "@twig"
              - "@@NetgenEnhancedSelection/ibexa/admin/javascripts.html.twig"
          tags:
-             - { name: ibexa.admin_ui.component, group: 'script-body' }
+             - { name: ibexa.twig.component, group: 'admin-ui-script-body' }
 
     netgen.enhanced_selection.ibexa.admin.component.stylesheets:
-         parent: Ibexa\AdminUi\Component\TwigComponent
+         class: Ibexa\TwigComponents\Component\TemplateComponent
          arguments:
              - "@twig"
              - "@@NetgenEnhancedSelection/ibexa/admin/stylesheets.html.twig"
          tags:
-             - { name: ibexa.admin_ui.component, group: 'stylesheet-head' }
+             - { name: ibexa.twig.component, group: 'admin-ui-stylesheet-head' }
