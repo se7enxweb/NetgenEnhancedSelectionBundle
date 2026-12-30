@@ -215,8 +215,7 @@ final class TypeTest extends TestCase
     {
         $fieldSettings = [
             'options' => [
-                [
-                ],
+                [],
             ],
             'isMultiple' => false,
             'isExpanded' => false,
