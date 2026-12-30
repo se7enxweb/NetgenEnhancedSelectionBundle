@@ -32,6 +32,10 @@ final class NetgenEnhancedSelectionExtension extends Extension implements Prepen
 
         $activatedBundles = array_keys($container->getParameter('kernel.bundles'));
 
+        if (in_array('IbexaDoctrineMigrationsBundle', $activatedBundles, true)) {
+            $loader->load('migrations.yaml');
+        }
+
         if (in_array('IbexaLegacySearchEngineBundle', $activatedBundles, true)) {
             $loader->load('search/legacy.yaml');
         }
