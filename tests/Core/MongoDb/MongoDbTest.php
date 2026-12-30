@@ -77,17 +77,19 @@ final class MongoDbTest extends TestCase
         // Content 1 was red and is green now, content 2 is red, content 3 is red in another field
         foreach ([[1, 10, 1, 7, 'red'], [1, 10, 2, 7, 'green'], [2, 20, 1, 7, 'red'], [3, 30, 1, 8, 'red']] as $row) {
             [$contentId, $fieldId, $version, $definitionId, $identifier] = $row;
-            $this->storage->insertAll(ContentGateway::CONTENT_FIELD_TABLE, [[
+            $this->storage->insert(ContentGateway::CONTENT_FIELD_TABLE, [
                 'id' => $fieldId,
                 'version' => $version,
                 'contentobject_id' => $contentId,
                 'content_type_field_definition_id' => $definitionId,
-            ]]);
+            ]);
             $this->store($fieldId, $version, [$identifier]);
         }
         foreach ([1 => 2, 2 => 1, 3 => 1] as $contentId => $version) {
-            $this->storage->insertAll(ContentGateway::CONTENT_ITEM_TABLE, [
-                ['id' => $contentId, 'current_version' => $version, 'remote_id' => 'content-' . $contentId],
+            $this->storage->insert(ContentGateway::CONTENT_ITEM_TABLE, [
+                'id' => $contentId,
+                'current_version' => $version,
+                'remote_id' => 'content-' . $contentId,
             ]);
         }
 
@@ -117,7 +119,7 @@ final class MongoDbTest extends TestCase
 
     private function createHandler(): CriterionHandler
     {
-        $contentTypeHandler = $this->createStub(ContentTypeHandler::class);
+        $contentTypeHandler = self::createStub(ContentTypeHandler::class);
         $contentTypeHandler->method('getSearchableFieldMap')->willReturn([
             'article' => ['color' => ['field_definition_id' => 7, 'field_type_identifier' => 'sckenhancedselection']],
         ]);
