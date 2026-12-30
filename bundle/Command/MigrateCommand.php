@@ -6,12 +6,14 @@ namespace Netgen\Bundle\EnhancedSelectionBundle\Command;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Result;
+use Ibexa\Core\Persistence\Legacy\MongoDb\ConnectionProvider;
 use Netgen\Bundle\EnhancedSelectionBundle\Core\FieldType\EnhancedSelection\Type as EnhancedSelectionType;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+use function class_exists;
 use function count;
 use function unserialize;
 
@@ -44,6 +46,12 @@ final class MigrateCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
+        if (class_exists(ConnectionProvider::class) && ConnectionProvider::isMongoDb($this->db)) {
+            $this->io->error('This command moves the data of an earlier version in an SQL database. It does not work on MongoDB.');
+
+            return Command::FAILURE;
+        }
+
         $statement = $this->getFields();
         $this->io->progressStart($statement->rowCount());
 

@@ -1,0 +1,17 @@
+services:
+    netgen.enhanced_selection.mongodb.storage_gateway:
+        class: Netgen\Bundle\EnhancedSelectionBundle\Core\MongoDb\StorageGateway
+        arguments:
+            - '@Ibexa\Core\Persistence\Legacy\MongoDb\Storage'
+        tags:
+            - { name: ibexa.mongodb.replaces, service: netgen.enhanced_selection.field_type.storage_gateway }
+
+    netgen.enhanced_selection.mongodb.collections:
+        class: Netgen\Bundle\EnhancedSelectionBundle\Core\MongoDb\Collections
+        tags: [ibexa.mongodb.collections]
+
+    netgen.enhanced_selection.mongodb.criterion_handler:
+        class: Netgen\Bundle\EnhancedSelectionBundle\Core\MongoDb\CriterionHandler
+        arguments:
+            - '@Ibexa\Contracts\Core\Persistence\Content\Type\Handler'
+        tags: [ibexa.mongodb.search.criterion_handler]

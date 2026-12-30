@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Netgen\Bundle\EnhancedSelectionBundle\DependencyInjection;
 
+use Ibexa\Core\Persistence\Legacy\MongoDb\Storage;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -13,6 +14,7 @@ use Symfony\Component\DependencyInjection\Loader;
 use Symfony\Component\Yaml\Yaml;
 
 use function array_keys;
+use function class_exists;
 use function file_get_contents;
 use function in_array;
 
@@ -29,6 +31,11 @@ final class NetgenEnhancedSelectionExtension extends Extension implements Prepen
         $loader->load('templating.yaml');
         $loader->load('commands.yaml');
         $loader->load('installer.yaml');
+
+        // An earlier core has no storage on MongoDB
+        if (class_exists(Storage::class)) {
+            $loader->load('mongodb.yaml');
+        }
 
         $activatedBundles = array_keys($container->getParameter('kernel.bundles'));
 
