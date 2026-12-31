@@ -33,19 +33,16 @@ return [
 ];
 ```
 
-### Import SQL tables to your database
+### Create the database table
 
-Import the following database table to your MySQL database:
+A new project gets the table `sckenhancedselection` from `exponential:install`. A project that is installed already, and
+gets the bundle later or did not have the table so far, creates it with its next migrations:
 
-```sql
-CREATE TABLE `sckenhancedselection` (
-  `contentobject_attribute_id` int(11) NOT NULL default '0',
-  `contentobject_attribute_version` int(11) NOT NULL default '0',
-  `identifier` varchar(255) NOT NULL default '',
-  KEY `sckenhancedselection_coaid_coav` ( `contentobject_attribute_id`, `contentobject_attribute_version` ),
-  KEY `sckenhancedselection_coaid_coav_iden` ( `contentobject_attribute_id`, `contentobject_attribute_version`, `identifier` )
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```bash
+php bin/console ibexa:doctrine:migrations:migrate
 ```
+
+A table that exists stays as it is.
 
 ### Clear the caches
 

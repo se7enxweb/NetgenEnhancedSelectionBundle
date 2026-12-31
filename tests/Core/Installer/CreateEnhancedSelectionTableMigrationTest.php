@@ -6,6 +6,7 @@ namespace Netgen\Bundle\EnhancedSelectionBundle\Tests\Core\Installer;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
+use Doctrine\DBAL\Exception\TableNotFoundException;
 use Doctrine\DBAL\Schema\AbstractSchemaManager;
 use Doctrine\DBAL\Schema\Column;
 use Doctrine\DBAL\Schema\Schema;
@@ -27,6 +28,7 @@ use function array_keys;
 use function array_map;
 use function implode;
 use function sort;
+use function str_contains;
 
 final class CreateEnhancedSelectionTableMigrationTest extends TestCase
 {
@@ -69,6 +71,18 @@ final class CreateEnhancedSelectionTableMigrationTest extends TestCase
             [],
             $this->getStatements($connection),
         );
+    }
+
+    /**
+     * The project may hide the table from Doctrine. Creating it once more would stop every run of the migrations.
+     */
+    public function testLeavesATableAloneThatTheProjectHides(): void
+    {
+        $connection = $this->connect(['driver' => 'pdo_sqlite', 'memory' => true]);
+        $connection->executeStatement('CREATE TABLE sckenhancedselection (id INTEGER NOT NULL)');
+        $connection->getConfiguration()->setSchemaAssetsFilter(static fn (): bool => false);
+
+        self::assertSame([], $this->getStatements($connection));
     }
 
     /**
@@ -166,6 +180,10 @@ final class CreateEnhancedSelectionTableMigrationTest extends TestCase
         $connection = self::createStub(Connection::class);
         $connection->method('getDatabasePlatform')->willReturn($this->connect($parameters)->getDatabasePlatform());
         $connection->method('createSchemaManager')->willReturn(self::createStub(AbstractSchemaManager::class));
+        $noTable = self::createStub(TableNotFoundException::class);
+        $connection->method('fetchOne')->willReturnCallback(
+            static fn (string $sql) => str_contains($sql, 'to_regclass') ? null : throw $noTable,
+        );
 
         return $connection;
     }
