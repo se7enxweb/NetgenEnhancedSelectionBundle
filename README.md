@@ -22,6 +22,9 @@ For Ibexa Platform 3.x, use the [`4.x-stable`](https://github.com/netgen/NetgenE
 
 For eZ Platform 1.x and 2.x, use the [`3.x-stable`](https://github.com/netgen/NetgenEnhancedSelectionBundle/tree/3.x-stable) branch.
 
+A project that gets the bundle later creates its database table with
+`php bin/console ibexa:doctrine:migrations:migrate`.
+
 License and installation instructions
 -------------------------------------
 
