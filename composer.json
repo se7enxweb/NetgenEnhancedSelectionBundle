@@ -16,6 +16,8 @@
         }
     ],
     "require": {
+        "se7enxweb/doctrine-migrations": "^6.0.0.1",
+        "se7enxweb/doctrine-schema": "^6.0.0.3",
         "se7enxweb/exponential-platform-dxp-core": "^6.0.0.2",
         "se7enxweb/content-forms": "^6.0.0.1",
         "twig/twig": "^3.0"

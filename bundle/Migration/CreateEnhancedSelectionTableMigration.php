@@ -10,6 +10,7 @@ use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 use Ibexa\Contracts\DoctrineMigrations\Migrations\IbexaMigrationInterface;
 use Ibexa\Contracts\DoctrineSchema\Builder\SchemaBuilderInterface;
+use Netgen\Bundle\EnhancedSelectionBundle\Installer\TableCheck;
 use Psr\Log\LoggerInterface;
 
 use function in_array;
@@ -59,7 +60,7 @@ final class CreateEnhancedSelectionTableMigration extends AbstractMigration impl
     {
         // Exponential uses the same table. Only this one is looked up: reading the whole schema fails on SQLite
         // where Exponential keeps full-text tables
-        if ($this->sm->tablesExist(['sckenhancedselection'])) {
+        if (TableCheck::exists($this->connection, 'sckenhancedselection')) {
             return;
         }
 
